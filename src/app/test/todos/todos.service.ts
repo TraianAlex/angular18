@@ -4,7 +4,7 @@ import { environment } from '../../../environments/environment';
 
 export type Todo = {
   id: string;
-  title: string;
+  todoText: string;
   completed: boolean;
 };
 

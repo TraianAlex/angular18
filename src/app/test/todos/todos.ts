@@ -6,7 +6,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 
 const INITIAL_TODO: Todo = {
   id: crypto.randomUUID(),
-  title: '',
+  todoText: '',
   completed: false,
 };
 
@@ -26,7 +26,7 @@ export class TodosXComponent {
   todosForm = form(
     this.todosModel,
     (f) => {
-      required(f.title, { message: 'Title is required' });
+      required(f.todoText, { message: 'Todo text is required' });
     },
     {
       submission: {

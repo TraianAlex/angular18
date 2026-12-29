@@ -118,7 +118,7 @@ export class ResourceComponent {
 
     const newTodo: Todo = {
       id: Date.now(),
-      title,
+      todoText: title,
       completed: false,
     };
     // Trigger the add todo operation

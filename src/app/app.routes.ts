@@ -10,7 +10,7 @@ export const routes: Routes = [
     path: '',
     loadComponent: () => import('./test/test.component').then((m) => m.TestComponent),
     children: [
-      { path: '', redirectTo: 'signals', pathMatch: 'full' },
+      { path: '', redirectTo: 'country-search', pathMatch: 'full' },
       {
         path: 'signals',
         loadComponent: () => import('./test/signals/signals.component').then((m) => m.SignalsComponent),

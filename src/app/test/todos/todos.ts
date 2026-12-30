@@ -5,7 +5,7 @@ import { Todo, TodosService } from './todos.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 const INITIAL_TODO: Todo = {
-  id: crypto.randomUUID(),
+  id: 0,
   todoText: '',
   completed: false,
 };
@@ -31,9 +31,9 @@ export class TodosXComponent {
     {
       submission: {
         action: async (f) => {
-          const todo = { ...this.todosModel(), id: crypto.randomUUID() };
+          const { todoText, completed } = this.todosModel();
           // this.todos.update((todos) => [...todos, todo]);
-          this.todosService.addTodo(todo).subscribe((todo) => {
+          this.todosService.addTodo({ todoText, completed }).subscribe(() => {
             this.todos.reload();
             f().reset({ ...INITIAL_TODO });
           });
@@ -42,7 +42,7 @@ export class TodosXComponent {
     },
   );
 
-  toggleTodo(id: string) {
+  toggleTodo(id: number) {
     // this.todos.update((todos) =>
     //   todos.map((todo) => (todo.id === id ? { ...todo, completed: !todo.completed } : todo)),
     // );
@@ -52,7 +52,7 @@ export class TodosXComponent {
     });
   }
 
-  deleteTodo(id: string) {
+  deleteTodo(id: number) {
     // this.todos.update((todos) => todos.filter((todo) => todo.id !== id));
     this.todosService.deleteTodo(id).subscribe(() => {
       this.todos.reload();

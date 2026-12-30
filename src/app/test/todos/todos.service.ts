@@ -3,7 +3,7 @@ import { inject, Service } from '@angular/core';
 import { environment } from '../../../environments/environment';
 
 export type Todo = {
-  id: string;
+  id: number;
   todoText: string;
   completed: boolean;
 };
@@ -13,18 +13,18 @@ export class TodosService {
   private http = inject(HttpClient);
 
   getTodosX() {
-    return httpResource<Todo[]>(() => `${environment.apiUrl}/todos-x`);
+    return httpResource<Todo[]>(() => environment.apiTodosUrl);
   }
 
-  addTodo(todo: Todo) {
-    return this.http.post<Todo>(`${environment.apiUrl}/todos-x`, todo);
+  addTodo(todo: Pick<Todo, 'todoText' | 'completed'>) {
+    return this.http.post<Todo>(environment.apiTodosUrl, todo);
   }
 
-  deleteTodo(id: string) {
-    return this.http.delete<void>(`${environment.apiUrl}/todos-x/${id}`);
+  deleteTodo(id: number) {
+    return this.http.delete<Record<string, never>>(`${environment.apiTodosUrl}/${id}`);
   }
 
-  toggleTodo(id: string, completed: boolean) {
-    return this.http.patch<void>(`${environment.apiUrl}/todos-x/${id}`, { completed });
+  toggleTodo(id: number, completed: boolean) {
+    return this.http.patch<Todo>(`${environment.apiTodosUrl}/${id}`, { completed });
   }
 }

@@ -10,9 +10,9 @@ import { Product } from '../models/types';
 })
 export class ProductService {
   private readonly http = inject(HttpClient);
-  private readonly productsUrl = `${environment.apiUrl}/products`;
+  private readonly productsUrl = `${environment.productsApiUrl}/products`;
 
-  /** Loads all products from the API (json-server: GET /api/products). */
+  /** Loads all products from my-server (GET /api/products). */
   getProducts(): Promise<Product[]> {
     return firstValueFrom(this.http.get<Product[]>(this.productsUrl));
   }

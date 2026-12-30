@@ -24,19 +24,18 @@ export class ResourceComponent {
   deleteTodoTrigger = signal<number | null>(null);
   toggleTodoTrigger = signal<{ id: number; completed: boolean } | null>(null);
 
-  // Build the API URL with json-server filtering
-  // json-server supports title_like for partial string matching
-  apiUrl = computed(() => {
-    const query = this.searchQuery().trim();
-    const baseUrl = environment.apiTodosUrl;
-    if (query) {
-      // Use title_like for case-insensitive partial matching
-      return `${baseUrl}?title_like=${encodeURIComponent(query)}`;
-    }
-    return baseUrl;
-  });
+  apiUrl = computed(() => environment.apiTodosUrl);
 
   todos = this.resourceService.getTodos(() => this.apiUrl());
+
+  filteredTodos = computed(() => {
+    const todos = this.todos.value() ?? [];
+    const query = this.searchQuery().trim().toLowerCase();
+    if (!query) {
+      return todos;
+    }
+    return todos.filter((todo) => todo.todoText.toLowerCase().includes(query));
+  });
 
   // Convert trigger signal to observable, then switchMap to HTTP call
   addTodoResult = toSignal(

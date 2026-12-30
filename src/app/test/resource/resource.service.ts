@@ -15,14 +15,14 @@ export class ResourceService {
   }
 
   addTodo(todo: Todo) {
-    return this.http.post<any>(environment.apiTodosUrl, todo);
+    return this.http.post<Todo>(environment.apiTodosUrl, todo);
   }
 
   deleteTodo(id: number) {
-    return this.http.delete<any>(`${environment.apiTodosUrl}/${id}`);
+    return this.http.delete<Record<string, never>>(`${environment.apiTodosUrl}/${id}`);
   }
 
   toggleTodo(id: number, completed: boolean) {
-    return this.http.patch<any>(`${environment.apiTodosUrl}/${id}`, { completed });
+    return this.http.patch<Todo>(`${environment.apiTodosUrl}/${id}`, { completed });
   }
 }
